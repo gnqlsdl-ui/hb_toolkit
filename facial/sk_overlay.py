@@ -247,9 +247,11 @@ def _draw():
             combos.add(pk.name)
             sub.append(" × ".join(S.pretty_name(p).split(" ", 1)[-1] for p in parents[pk.name]))
         big = r[2] - r[0] > 90 * scale
-        plates.append(((r[0] + r[2]) / 2, r[1] - 2 * scale,
-                       [(S.pretty_name(pk.name), int((13 if big else 10) * scale), (1, 1, 1, 1)),
-                        ("  ·  ".join(sub), int((10 if big else 8) * scale), color)]))
+        lines = [(S.pretty_name(pk.name), int((13 if big else 10) * scale), (1, 1, 1, 1)),
+                 ("  ·  ".join(sub), int((10 if big else 8) * scale), color)]
+        if pk.name[3:] in S.READABLE:                   # storm's key name, to find it in the list
+            lines.append((pk.name[3:], int((9 if big else 7) * scale), (0.6, 0.6, 0.6, 1)))
+        plates.append(((r[0] + r[2]) / 2, r[1] - 2 * scale, lines))
     # brow work meshes: purple, with their key values; active -> the edit meshes they feed
     for o in S.work_objects():
         if not o.visible_get():

@@ -3127,7 +3127,26 @@ def pretty_name(name):
     if m:
         tail = {None: "", "_open": " ·입벌림", "_extreme": " 끝"}[m.group(3)]
         return f"입꼬리 {m.group(1)}{sign(m.group(2))}{tail}"
+    if n in READABLE:
+        return READABLE[n]
     return n.replace("_", " ")
+
+
+# Correctives / combos by what turns them on (storm's names are terse: "rx"
+# there reads the brow control's Z rotation, "Ty" is translate Y = down)
+READABLE = {
+    "Brows_rx_low_corr": "눈썹 y−·rz+ 코렉티브",
+    "Brows_Ty_low_corr": "눈썹 y−·in y+ 코렉티브",
+    "Furrow_Ty_low_corr": "미간 주름 (양쪽 x−·y−)",
+    "Brow_Cheek_combo": "눈썹 y−·볼 y+ 조합",
+    "Cheek_eyelid_corr": "볼 y+·아랫눈꺼풀 코렉티브",
+    "MC_Cheek_up_combo": "입꼬리 xy+·볼 y+ 조합",
+    "mouth_open_corr": "입 벌림 코렉티브",
+    "compression_nose": "코 압축 (찡그림·눈썹 y−)",
+    "nostril_sneer": "콧볼 찡그림",
+    "Mouth_pucker": "입 모으기",
+    "cheek_puff": "볼 부풀리기",
+}
 
 
 class HB_OT_facial_shape_mix(bpy.types.Operator):
