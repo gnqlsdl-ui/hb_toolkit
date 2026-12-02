@@ -31,7 +31,7 @@ if (Test-Path $zipPath) { Remove-Item $zipPath -Force }
 
 # Folders & files at project root that are NOT part of the extension package.
 $excludeDirs = @('__pycache__', '.git', '.cursor', 'release', 'docs', '.vscode', '.idea', 'reference', 'scripts', '.github')
-$excludeFiles = @('build.ps1', 'build.py', 'README.md', '.gitignore')
+$excludeFiles = @('build.ps1', 'build.py', 'README.md', 'CLAUDE.md', '.gitignore')
 $excludeSuffixes = @('.pyc', '.pyo', '.zip')
 
 # Stage into a temp folder under "<package>/" so the archive root is correct.
@@ -49,6 +49,7 @@ Get-ChildItem -Path $rootPath -Recurse -File | ForEach-Object {
     if ($skip) { return }
     if ($excludeFiles -contains $_.Name) { return }
     if ($excludeSuffixes -contains $_.Extension) { return }
+    if ($_.Name -like '_tmp_*') { return }
 
     $dest = Join-Path $tmpPkg $rel
     $destParent = Split-Path $dest -Parent

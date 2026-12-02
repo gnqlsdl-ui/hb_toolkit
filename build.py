@@ -33,7 +33,7 @@ EXCLUDE_DIRS = {
     "__pycache__", ".git", ".cursor", "release", "docs", ".vscode", ".idea",
     "reference", "scripts", ".github",
 }
-EXCLUDE_FILES = {"build.ps1", "build.py", "README.md", ".gitignore"}
+EXCLUDE_FILES = {"build.ps1", "build.py", "README.md", "CLAUDE.md", ".gitignore"}
 EXCLUDE_SUFFIXES = {".pyc", ".pyo", ".zip"}
 
 _VERSION_RE = re.compile(r'^\s*version\s*=\s*"(\d+)\.(\d+)\.(\d+)"', re.MULTILINE)
@@ -71,6 +71,8 @@ def iter_addon_files() -> Iterator[tuple[Path, Path]]:
         if path.name in EXCLUDE_FILES:
             continue
         if path.suffix in EXCLUDE_SUFFIXES:
+            continue
+        if path.name.startswith("_tmp_"):
             continue
         yield path, Path(PACKAGE_NAME) / rel
 
