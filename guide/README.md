@@ -7,6 +7,7 @@ Blender 5+ 리깅 툴킷 **HB Toolkit** 사용 문서입니다.
 | [설치 및 업데이트](installation-and-updates.md) | Extension 설치, 원격 저장소, 자동 업데이트 |
 | [HB Component (Footbank)](footbank-component.md) | Footbank 컴포넌트 워크플로, 가이드 체인, 빌드 |
 | [Renamer](renamer.md) | 본 이름 일괄 변경 |
+| [Facial 준비 단계](facial-setup.md) | Facial 탭 0. 설정(마커)·1. 엣지 등록: 방법, 이유, 한계, 개선안 |
 
 ## N-Panel 위치
 
